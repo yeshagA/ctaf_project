@@ -1,0 +1,59 @@
+/* ============================================
+   Design Tokens — CTAF Proposal Portal
+   Light theme is the default/primary experience.
+   ============================================ */
+
+:root,
+[data-theme='light'] {
+  --bg: #f6f7f5;
+  --surface: #ffffff;
+  --surface-alt: #eef1ee;
+  --primary: #14453d;
+  --primary-hover: #0f3730;
+  --primary-soft: #e3ece9;
+  --accent: #a8791a;
+  --accent-soft: #f3e9d3;
+  --text: #172420;
+  --text-secondary: #56635e;
+  --text-muted: #8b968f;
+  --border: #dee4df;
+  --border-strong: #c3cdc6;
+  --danger: #b3261e;
+  --danger-soft: #fbe9e7;
+  --success: #2e7d4f;
+  --success-soft: #e6f2ea;
+  --shadow: 0 1px 2px rgba(20, 69, 61, 0.06), 0 4px 12px rgba(20, 69, 61, 0.06);
+}
+
+[data-theme='dark'] {
+  --bg: #0e1512;
+  --surface: #16201c;
+  --surface-alt: #1e2a24;
+  --primary: #4fd1b8;
+  --primary-hover: #6ee0c9;
+  --primary-soft: #1c3730;
+  --accent: #d9b65c;
+  --accent-soft: #33291a;
+  --text: #eaefec;
+  --text-secondary: #9baaa4;
+  --text-muted: #6b7871;
+  --border: #2a3833;
+  --border-strong: #3a4a43;
+  --danger: #f2867a;
+  --danger-soft: #3a1f1c;
+  --success: #7fd79a;
+  --success-soft: #1c3324;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 16px rgba(0, 0, 0, 0.35);
+}
+
+:root {
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'IBM Plex Sans', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+
+  --transition: 160ms ease;
+}

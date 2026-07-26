@@ -110,7 +110,7 @@ The app will be available at `http://localhost:3000`.
 
 **backend/.env**
 ```
-SECRET_KEY=your-secret-key-here
+SECRET_KEY=secret_key
 ALGORITHM=HS256
 ACCESS_TOKEN_EXPIRE_MINUTES=60
 ```
