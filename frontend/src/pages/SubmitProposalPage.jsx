@@ -5,6 +5,7 @@ import CountrySelect from '../components/CountrySelect';
 import ValidationModal from '../components/ValidationModal';
 import { TECH_CATEGORIES } from '../constants/gggiCountries';
 import { createProposal, fetchProposal, updateProposal } from '../utils/proposalsApi';
+import { getErrorMessage } from '../utils/errors';
 import './SubmitProposalPage.css';
 
 const SUMMARY_LIMIT = 300;
@@ -16,7 +17,6 @@ const emptyForm = {
   budgetUsd: '',
   startDate: '',
   summary: '',
-  // Optional extras — not in the original brief, added for depth.
   implementingOrg: '',
   contactEmail: '',
   expectedCo2Reduction: '',
@@ -60,8 +60,6 @@ export default function SubmitProposalPage({ editMode = false }) {
   };
 
   const handleSummaryChange = (e) => {
-    // Allow typing past the limit so the counter can show "exceeded" feedback,
-    // rather than silently truncating — matches the assignment's live-counter intent.
     setForm((prev) => ({ ...prev, summary: e.target.value }));
   };
 
@@ -96,6 +94,9 @@ export default function SubmitProposalPage({ editMode = false }) {
       ...form,
       budgetUsd: Number(form.budgetUsd),
       expectedCo2Reduction: form.expectedCo2Reduction ? Number(form.expectedCo2Reduction) : null,
+      implementingOrg: form.implementingOrg.trim() || null,
+      contactEmail: form.contactEmail.trim() || null,
+      additionalNotes: form.additionalNotes.trim() || null,
     };
 
     setSubmitting(true);
@@ -108,7 +109,7 @@ export default function SubmitProposalPage({ editMode = false }) {
         navigate(`/proposals/${created.id}`);
       }
     } catch (err) {
-      setServerError(err.response?.data?.detail || 'Could not save the proposal. Please try again.');
+      setServerError(getErrorMessage(err, 'Could not save the proposal. Please try again.'));
     } finally {
       setSubmitting(false);
     }

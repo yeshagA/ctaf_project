@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { getErrorMessage } from '../utils/errors';
 import './Auth.css';
 
 export default function LoginPage() {
@@ -41,7 +42,7 @@ export default function LoginPage() {
       navigate('/dashboard');
     } catch (err) {
       setServerError(
-        err.response?.data?.detail || 'Could not log in. Check your email and password and try again.'
+        getErrorMessage(err, 'Could not log in. Check your email and password and try again.')
       );
     } finally {
       setSubmitting(false);

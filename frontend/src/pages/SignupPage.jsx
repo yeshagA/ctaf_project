@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { getErrorMessage } from '../utils/errors';
 import './Auth.css';
 
 export default function SignupPage() {
@@ -45,7 +46,7 @@ export default function SignupPage() {
       navigate('/dashboard');
     } catch (err) {
       setServerError(
-        err.response?.data?.detail || 'Could not create an account. That email may already be registered.'
+        getErrorMessage(err, 'Could not create an account. That email may already be registered.')
       );
     } finally {
       setSubmitting(false);
