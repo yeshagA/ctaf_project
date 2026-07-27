@@ -1,0 +1,134 @@
+.country-select {
+  position: relative;
+  width: 100%;
+}
+
+.country-select__trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--text);
+  transition: border-color var(--transition);
+}
+
+.country-select__trigger:hover {
+  border-color: var(--border-strong);
+}
+
+.country-select__trigger--invalid {
+  border-color: var(--danger);
+}
+
+.country-select__selected {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.country-select__placeholder {
+  color: var(--text-muted);
+}
+
+.country-select__flag {
+  font-size: 17px;
+  line-height: 1;
+}
+
+.country-select__chevron {
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+
+.country-select__panel {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow);
+  z-index: 30;
+  overflow: hidden;
+  /* Medium-height panel — scroll for the rest, like a Google account picker. */
+  max-height: 320px;
+  display: flex;
+  flex-direction: column;
+}
+
+.country-select__search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+
+.country-select__search input {
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 13.5px;
+  color: var(--text);
+  width: 100%;
+  font-family: var(--font-body);
+}
+
+.country-select__list {
+  overflow-y: auto;
+  padding: 6px;
+}
+
+.country-select__option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  border: none;
+  background: transparent;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 13.5px;
+  color: var(--text);
+  text-align: left;
+}
+
+.country-select__option:hover {
+  background: var(--surface-alt);
+}
+
+.country-select__option-name {
+  flex: 1;
+}
+
+.country-select__check {
+  color: var(--primary);
+  flex-shrink: 0;
+}
+
+.country-select__empty {
+  padding: 16px 12px;
+  font-size: 13px;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.country-select__footer {
+  flex-shrink: 0;
+  padding: 8px 12px;
+  border-top: 1px solid var(--border);
+  font-size: 11.5px;
+  color: var(--text-muted);
+  text-align: center;
+}
